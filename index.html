@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Krishna's Service Provider</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#c4161c">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+
+</head>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+  }
+</script>
+
+
+<body>
+
+<div class="app">
+
+<header class="header">
+  <div class="logo-wrap">
+  <img src="logo.png" class="app-logo">
+</div>
+
+  <p class="tagline">We Handle What Matters</p>
+  <p class="step-indicator" id="stepIndicator">Step 1 of 4</p>
+  <div class="progress">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+  <button class="exit-btn" onclick="confirmExit()" aria-label="Exit">
+  ⓧ
+</button>
+
+
+
+</header>
+
+<!-- SCREEN 1 -->
+<section id="screen-1" class="screen active">
+
+  <h2 class="screen-title">Customer Details</h2>
+  <p class="screen-desc">Please enter your basic details to continue</p>
+
+  <div class="card">
+
+    <label>Full Name <span class="required">*</span></label>
+<input type="text" id="custName">
+<small class="error" id="errName"></small>
+
+<label>Mobile Number <span class="required">*</span></label>
+<input type="tel" id="custPhone">
+<small class="error" id="errPhone"></small>
+
+<label>Email Address</label>
+<input type="email" id="custEmail">
+<small class="error" id="errEmail"></small>
+
+<label>Date of Birth</label>
+<input type="date" id="custDob">
+<small class="error" id="errDob"></small>
+
+<label>Communication Address <span class="required">*</span></label>
+<textarea id="custAddress"></textarea>
+<small class="error" id="errAddress"></small>
+
+
+    <button class="btn disabled" id="btnNext1" disabled onclick="goToServiceScreen()">
+  Continue
+</button>
+<p class="helper-text" id="formHint">
+  Please fill all required fields to continue
+</p>
+
+  </div>
+
+</section>
+
+
+<!-- SCREEN 2 -->
+<section id="screen-2" class="screen">
+  <h2>Select Service</h2>
+
+  <div class="service-grid">
+    <div onclick="selectMainService('property')">🏠 Property Management</div>
+    <div onclick="selectMainService('pooja')">🛕 Puja Services</div>
+    <div onclick="selectMainService('gifting')">🎁 Return Gifting</div>
+    <div onclick="selectMainService('event')">🎉 Event Planning</div>
+    <div onclick="selectMainService('calendar')">📆 Annual Calendar Planning</div>
+    <div onclick="selectMainService('whatsapp')">💬 WhatsApp Assistant</div>
+  </div>
+
+  <button onclick="backTo(1)">Back</button>
+</section>
+
+<!-- SCREEN 3 -->
+<section id="screen-3" class="screen">
+<h2 id="subServiceTitle"></h2>
+
+<!-- PROPERTY MANAGEMENT -->
+<div class="sub-box" id="propertyBox">
+
+<h3>Tenant Services</h3>
+<label><input type="checkbox" value="Find tenants (advertise, show property)"> Find tenants</label>
+<label><input type="checkbox" value="Screen tenants (background/credit checks)"> Screen tenants</label>
+<label><input type="checkbox" value="Handle leases and move-ins"> Handle leases & move-ins</label>
+<label><input type="checkbox" value="Collect rent"> Collect rent</label>
+<label><input type="checkbox" value="Manage tenant complaints"> Manage tenant complaints</label>
+
+<h3>Property Maintenance</h3>
+<label><input type="checkbox" value="Regular inspections"> Regular inspections</label>
+<label><input type="checkbox" value="Handle repairs (plumbers, electricians)"> Repairs</label>
+<label><input type="checkbox" value="Coordinate cleaning and landscaping"> Cleaning & landscaping</label>
+<label><input type="checkbox" value="Emergency response"> Emergency response</label>
+
+<h3>Owner Services</h3>
+<label><input type="checkbox" value="Send owner payments"> Owner payments</label>
+<label><input type="checkbox" value="Monthly financial reports"> Monthly reports</label>
+<label><input type="checkbox" value="Property performance updates"> Performance updates</label>
+<label><input type="checkbox" value="Rental pricing advice"> Rental pricing advice</label>
+
+<h3>Legal & Compliance</h3>
+<label><input type="checkbox" value="Landlord-tenant law compliance"> Law compliance</label>
+<label><input type="checkbox" value="Eviction handling"> Evictions</label>
+<label><input type="checkbox" value="Safety code compliance"> Safety codes</label>
+<label><input type="checkbox" value="Security deposit management"> Security deposits</label>
+
+<h3>Administrative</h3>
+<label><input type="checkbox" value="Record keeping"> Record keeping</label>
+<label><input type="checkbox" value="Vendor contracts"> Vendor contracts</label>
+<label><input type="checkbox" value="Insurance claims"> Insurance claims</label>
+<label><input type="checkbox" value="Property condition documentation"> Property documentation</label>
+
+</div>
+
+<!-- PUJA SERVICES -->
+<div class="sub-box" id="poojaBox">
+
+<h3>Consultation & Planning</h3>
+<label><input type="checkbox" value="Puja type consultation"> Puja type consultation</label>
+<label><input type="checkbox" value="Auspicious muhurat selection"> Muhurat selection</label>
+<label><input type="checkbox" value="Samagri list preparation"> Samagri list</label>
+
+<h3>Procurement & Logistics</h3>
+<label><input type="checkbox" value="Puja materials supply"> Puja materials</label>
+<label><input type="checkbox" value="Priest arrangement"> Priest arrangement</label>
+<label><input type="checkbox" value="Ritual accessories"> Ritual accessories</label>
+
+<h3>Ceremony Execution</h3>
+<label><input type="checkbox" value="Complete rituals & mantras"> Rituals & mantras</label>
+<label><input type="checkbox" value="Ceremony flow management"> Ceremony flow</label>
+<label><input type="checkbox" value="Family participation facilitation"> Family participation</label>
+
+<h3>Post-Ceremony</h3>
+<label><input type="checkbox" value="Prasad distribution"> Prasad distribution</label>
+<label><input type="checkbox" value="Cleanup & disposal"> Cleanup</label>
+<label><input type="checkbox" value="Photos & videos"> Photos & videos</label>
+
+<h3>Specialized Pujas</h3>
+<label><input type="checkbox" value="Griha Pravesh / Vastu"> Griha Pravesh / Vastu</label>
+<label><input type="checkbox" value="Temple ceremonies"> Temple ceremonies</label>
+<label><input type="checkbox" value="Festival pujas"> Festival pujas</label>
+<label><input type="checkbox" value="Custom rituals"> Custom rituals</label>
+
+</div>
+
+<!-- RETURN GIFTING -->
+<div class="sub-box" id="giftingBox">
+
+<h3>Curation & Packaging</h3>
+<label><input type="checkbox" value="Premium gift sourcing"> Gift sourcing</label>
+<label><input type="checkbox" value="Gift box & hamper design"> Box & hamper design</label>
+<label><input type="checkbox" value="Custom branding"> Branded packaging</label>
+
+<h3>Logistics & Distribution</h3>
+<label><input type="checkbox" value="Inventory management"> Inventory</label>
+<label><input type="checkbox" value="Bulk packing"> Bulk packing</label>
+<label><input type="checkbox" value="Last-mile delivery"> Delivery</label>
+<label><input type="checkbox" value="Delivery tracking"> Tracking</label>
+
+<h3>Client Services</h3>
+<label><input type="checkbox" value="Catalogue / portal"> Catalogue</label>
+<label><input type="checkbox" value="Personal notes & branding"> Personal notes</label>
+<label><input type="checkbox" value="Corporate gifting"> Corporate gifting</label>
+<label><input type="checkbox" value="Guest list handling"> Guest list</label>
+
+<h3>Technology & Operations</h3>
+<label><input type="checkbox" value="E-commerce platform"> E-commerce</label>
+<label><input type="checkbox" value="Bulk order processing"> Bulk orders</label>
+<label><input type="checkbox" value="HR / Event software integration"> Software integration</label>
+
+<h3>Seasonal & Specialty</h3>
+<label><input type="checkbox" value="Festival collections"> Festival gifts</label>
+<label><input type="checkbox" value="Regional gifts"> Regional gifts</label>
+<label><input type="checkbox" value="Luxury / sustainable gifts"> Luxury gifts</label>
+
+</div>
+
+<!-- EVENT PLANNING -->
+<div class="sub-box" id="eventBox">
+
+<h3>Planning & Design</h3>
+<label><input type="checkbox" value="Client consultation"> Client consultation</label>
+<label><input type="checkbox" value="Theme & design blueprint"> Theme & design</label>
+<label><input type="checkbox" value="Timeline & guest experience"> Timeline planning</label>
+
+<h3>Vendor Management</h3>
+<label><input type="checkbox" value="Vendor sourcing"> Vendor sourcing</label>
+<label><input type="checkbox" value="Contract negotiation"> Contract negotiation</label>
+<label><input type="checkbox" value="Supplier coordination"> Supplier coordination</label>
+
+<h3>Logistics & Coordination</h3>
+<label><input type="checkbox" value="Master schedule"> Master schedule</label>
+<label><input type="checkbox" value="Guest list & RSVP"> Guest list & RSVP</label>
+<label><input type="checkbox" value="Permits & insurance"> Permits & insurance</label>
+<label><input type="checkbox" value="Setup & teardown"> Setup & teardown</label>
+
+<h3>Budget & Finance</h3>
+<label><input type="checkbox" value="Budget tracking"> Budget tracking</label>
+<label><input type="checkbox" value="Vendor payments"> Vendor payments</label>
+<label><input type="checkbox" value="Client billing"> Client billing</label>
+
+<h3>On-Site Management</h3>
+<label><input type="checkbox" value="Event day coordination"> Event day coordination</label>
+<label><input type="checkbox" value="Issue handling"> Issue handling</label>
+<label><input type="checkbox" value="End-to-end execution"> End-to-end execution</label>
+
+</div>
+
+<!-- ANNUAL CALENDAR -->
+<div class="sub-box" id="calendarBox">
+
+<h3>Strategy & Audit</h3>
+<label><input type="checkbox" value="Previous year review"> Previous year review</label>
+<label><input type="checkbox" value="Goal & theme planning"> Goals & themes</label>
+<label><input type="checkbox" value="Holiday mapping"> Holiday mapping</label>
+
+<h3>Content & Campaign</h3>
+<label><input type="checkbox" value="Marketing calendar"> Marketing calendar</label>
+<label><input type="checkbox" value="Product launches"> Product launches</label>
+<label><input type="checkbox" value="Internal & external events"> Internal & external events</label>
+
+<h3>Resource & Budget</h3>
+<label><input type="checkbox" value="Budget allocation"> Budget allocation</label>
+<label><input type="checkbox" value="Team allocation"> Team allocation</label>
+<label><input type="checkbox" value="Creative timelines"> Creative timelines</label>
+
+<h3>Integration & Tools</h3>
+<label><input type="checkbox" value="Calendar sync"> Calendar sync</label>
+<label><input type="checkbox" value="Automation & reminders"> Automation</label>
+<label><input type="checkbox" value="Cross-team alignment"> Alignment</label>
+
+<h3>Review & Optimization</h3>
+<label><input type="checkbox" value="Periodic reviews"> Periodic reviews</label>
+<label><input type="checkbox" value="Flexible adjustments"> Adjustments</label>
+<label><input type="checkbox" value="KPI tracking"> KPI tracking</label>
+
+</div>
+
+<!-- WHATSAPP ASSISTANT -->
+<div class="sub-box" id="whatsappBox">
+
+<h3>Customer Communication</h3>
+<label><input type="checkbox" value="Quick replies & FAQs"> Quick replies</label>
+<label><input type="checkbox" value="Order & appointment updates"> Order updates</label>
+<label><input type="checkbox" value="24/7 query handling"> 24/7 queries</label>
+
+<h3>Broadcast & Marketing</h3>
+<label><input type="checkbox" value="Bulk promotions"> Bulk promotions</label>
+<label><input type="checkbox" value="Offers & newsletters"> Newsletters</label>
+<label><input type="checkbox" value="Audience segmentation"> Segmentation</label>
+
+<h3>Support Handling</h3>
+<label><input type="checkbox" value="Lead capture"> Lead capture</label>
+<label><input type="checkbox" value="Human escalation"> Human escalation</label>
+<label><input type="checkbox" value="Callback scheduling"> Callback scheduling</label>
+
+<h3>Integration & Automation</h3>
+<label><input type="checkbox" value="CRM integration"> CRM integration</label>
+<label><input type="checkbox" value="Chatbots"> Chatbots</label>
+<label><input type="checkbox" value="Chat tagging"> Chat tagging</label>
+
+<h3>Analytics & Reporting</h3>
+<label><input type="checkbox" value="Delivery tracking"> Delivery tracking</label>
+<label><input type="checkbox" value="Response metrics"> Response metrics</label>
+<label><input type="checkbox" value="Monthly reports"> Monthly reports</label>
+
+</div>
+
+<button onclick="goToReview()">Next</button>
+<button onclick="backTo(2)">Back</button>
+
+</section>
+
+<!-- SCREEN 4 -->
+<section id="screen-4" class="screen">
+
+  <h2>Review & Send</h2>
+
+  <div class="review-box">
+    <pre id="finalMessage"></pre>
+  </div>
+
+  <button class="btn whatsapp" onclick="sendToWhatsApp()">Send to WhatsApp</button>
+  <button class="btn secondary" onclick="backTo(3)">Back</button>
+
+</section>
+
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

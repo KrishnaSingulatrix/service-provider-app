@@ -1,0 +1,311 @@
+/* =========================
+   ROOT VARIABLES
+========================= */
+:root {
+  --primary-red: #c4161c;
+  --dark-red: #9e1216;
+  --light-red: #ffe6e6;
+  --border-grey: #ddd;
+  --text-dark: #222;
+  --text-muted: #666;
+}
+
+/* =========================
+   GLOBAL
+========================= */
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f3f3f3;
+}
+
+.app {
+  max-width: 420px;
+  margin: auto;
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+  position: relative;
+  background: var(--primary-red);
+  padding: 20px 12px 30px;
+  text-align: center;
+}
+
+/* Logo */
+.logo-wrap {
+  background: #ffffff;
+  display: inline-flex;
+  padding: 14px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.app-logo {
+  max-width: 130px;
+  height: auto;
+  display: block;
+}
+
+/* Header Text */
+.tagline {
+  color: #fff;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.step-indicator {
+  color: #fff;
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+/* Progress Bar */
+.progress {
+  height: 4px;
+  background: rgba(255,255,255,0.3);
+  margin-top: 6px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 25%;
+  background: #fff;
+  transition: width 0.3s ease;
+}
+
+/* Exit Button */
+.exit-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  background: #ffffff;
+  border-radius: 50%;
+  border: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary-red);
+
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+}
+
+.exit-btn:active {
+  transform: scale(0.92);
+}
+
+/* =========================
+   SCREENS
+========================= */
+.screen {
+  display: none;
+  padding: 20px;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* Titles */
+.screen-title {
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--primary-red);
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.screen-desc {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+/* =========================
+   FORM ELEMENTS
+========================= */
+label {
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  display: block;
+  font-weight: 500;
+}
+
+.required {
+  color: var(--primary-red);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border-grey);
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+textarea {
+  resize: none;
+}
+
+/* Errors */
+.error {
+  color: var(--primary-red);
+  font-size: 0.75rem;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Helper Text */
+.helper-text {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #999;
+  margin-top: 8px;
+}
+
+.helper-text.valid {
+  color: #2e7d32;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button,
+.btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 10px;
+  background: var(--primary-red);
+  color: #fff;
+}
+
+button.secondary {
+  background: #f2f2f2;
+  color: var(--text-dark);
+}
+
+button.whatsapp {
+  background: #25d366;
+}
+
+.btn.disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+button:hover {
+  opacity: 0.95;
+}
+
+/* =========================
+   SERVICE GRID
+========================= */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.service-grid div {
+  background: #fff;
+  border: 2px solid var(--border-grey);
+  border-radius: 14px;
+  padding: 14px 8px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.service-grid div:hover {
+  border-color: var(--primary-red);
+  background: var(--light-red);
+}
+
+/* =========================
+   SUB SERVICES
+========================= */
+.sub-box {
+  display: none;
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.sub-box label {
+  display: block;
+  font-size: 0.85rem;
+  margin: 6px 0;
+  color: var(--text-dark);
+}
+
+.sub-box input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+/* =========================
+   REVIEW & SEND
+========================= */
+.review-box {
+  background: #f9f9f9;
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid var(--border-grey);
+}
+
+.review-content {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px 16px 20px;
+  box-shadow: inset 0 0 0 1px #eee;
+}
+
+.review-box pre {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 360px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+}
